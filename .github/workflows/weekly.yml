@@ -1,0 +1,29 @@
+name: Mac Weekly
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 1 * *'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/weekly.py check
+      - name: 检查仓库与官网
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/weekly.py audit | tee "$RUNNER_TEMP/audit.md"
+          cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY"
+          if grep -q '^- ' "$RUNNER_TEMP/audit.md"; then
+            echo "::warning::有工具需要人工复核，请查看运行摘要"
+            exit 1
+          fi

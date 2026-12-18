@@ -1,0 +1,6 @@
+.local/
+*.gif
+.DS_Store
+__pycache__/
+drafts/
+!media/yazi.gif

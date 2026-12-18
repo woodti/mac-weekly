@@ -1,0 +1,11 @@
+[
+  {"name":"fd","type":"CLI","issue":"001","brew":"fd","repo":"sharkdp/fd","url":"https://github.com/sharkdp/fd","stack":"Rust","price":"免费","github_license":"Apache-2.0","status":"正常"},
+  {"name":"eza","type":"CLI","issue":"001","brew":"eza","repo":"eza-community/eza","url":"https://eza.rocks","stack":"Rust","price":"免费","github_license":"EUPL-1.2","status":"正常"},
+  {"name":"bat","type":"CLI","issue":"001","brew":"bat","repo":"sharkdp/bat","url":"https://github.com/sharkdp/bat","stack":"Rust","price":"免费","github_license":"Apache-2.0","status":"正常"},
+  {"name":"zoxide","type":"CLI","issue":"001","brew":"zoxide","repo":"ajeetdsouza/zoxide","url":"https://github.com/ajeetdsouza/zoxide","stack":"Rust","price":"免费","github_license":"MIT","status":"正常"},
+  {"name":"Yazi","type":"TUI","issue":"002","brew":"yazi","repo":"sxyazi/yazi","url":"https://yazi-rs.github.io","stack":"Rust","price":"免费","github_license":"MIT","status":"正常"},
+  {"name":"KeepingYouAwake","type":"GUI","issue":"003","brew":"keepingyouawake","repo":"newmarcel/KeepingYouAwake","url":"https://keepingyouawake.app/","stack":"Objective-C","price":"免费","github_license":"MIT","status":"正常"},
+  {"name":"Stats","type":"GUI","issue":"003","brew":"stats","repo":"exelban/stats","url":"https://github.com/exelban/stats","stack":"Swift","price":"免费","github_license":"MIT","status":"正常"},
+  {"name":"Maccy","type":"GUI","issue":"003","brew":"maccy","repo":"p0deje/Maccy","url":"https://maccy.app/","stack":"Swift","price":"免费版可用","github_license":"MIT","status":"正常"},
+  {"name":"Itsycal","type":"GUI","issue":"003","brew":"itsycal","repo":"sfsam/Itsycal","url":"https://www.mowglii.com/itsycal/","stack":"Objective-C","price":"免费","github_license":"MIT","status":"正常"}
+]
