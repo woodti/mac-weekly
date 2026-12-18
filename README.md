@@ -1,6 +1,6 @@
 # Mac 软件周刊 · mac-weekly
 
-每周三期，只推真正值得装的 Mac 工具：中文介绍、一行 `brew install`、常用玩法和一句实话短评。
+每周三期，只推真正值得装的 Mac 工具。每款都在真机上装一遍：测速度和内存、找默认设置里的坑，附一行 `brew install` 和实话短评。
 
 | 周一 | 周三 | 周五 |
 | --- | --- | --- |
@@ -10,17 +10,17 @@
 
 ## 最新一期
 
-**[Issue #003 [GUI] 4 款常驻菜单栏的免费小工具](issues/003.md)**
+**[Issue #003 [GUI] 4 款常驻菜单栏的免费小工具，实测各占多少内存](issues/003.md)**
 
-KeepingYouAwake、Stats、Maccy、Itsycal：防休眠、看负载、找回剪贴板、看月历。
+KeepingYouAwake 只占 13 MB，其实是在替你调用系统自带的 `caffeinate`；Stats 最重，闲置也要约 3% 的 CPU；Itsycal 最新版只支持 macOS 27。
 
 ## 往期目录
 
 | 期号 | 专场 | 标题 | 工具 |
 | --- | --- | --- | --- |
-| [#003](issues/003.md) | GUI | 4 款常驻菜单栏的免费小工具 | KeepingYouAwake、Stats、Maccy、Itsycal |
+| [#003](issues/003.md) | GUI | 4 款常驻菜单栏的免费小工具，实测各占多少内存 | KeepingYouAwake、Stats、Maccy、Itsycal |
 | [#002](issues/002.md) | TUI | Yazi：不离开终端，边浏览边预览文件 | Yazi |
-| [#001](issues/001.md) | CLI | 4 款替代 ls / find / cat / cd 的现代命令行工具 | fd、eza、bat、zoxide |
+| [#001](issues/001.md) | CLI | 4 款替代 ls / find / cat / cd 的命令行工具，实测快多少、坑在哪 | fd、eza、bat、zoxide |
 
 ## 订阅
 
