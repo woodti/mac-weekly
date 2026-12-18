@@ -1,9 +1,5 @@
 Output "002.gif"
-Set Shell "bash"
-Set Width 960
-Set Height 480
-Set FontSize 18
-Set TypingSpeed 65ms
+Source "tapes/_style.tape"
 Hide
 Type "clear"
 Enter

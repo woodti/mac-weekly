@@ -1,0 +1,32 @@
+name: 状态反馈
+description: 推荐过的软件停更、闭源、涨价、链接失效，或文章有错
+title: "[状态] "
+labels: ["status"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: 软件名称和期号
+      placeholder: Maccy · #003
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: 发生了什么
+      options:
+        - 已停更或归档
+        - 转为付费或涨价
+        - 闭源或许可变化
+        - 链接失效
+        - 文章内容有误
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 详情和佐证链接
+      description: 可以附上官方公告、推荐的替代软件
+    validations:
+      required: true

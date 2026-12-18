@@ -1,25 +1,40 @@
 # Mac 软件周刊 · mac-weekly
 
-[工具索引](INDEX.md) · [投稿或纠错](https://github.com/woodti/mac-weekly/issues/new/choose) · [订阅更新](https://github.com/woodti/mac-weekly/commits/main.atom)
+每周三期，只推真正值得装的 Mac 工具：中文介绍、一行 `brew install`、常用玩法和一句实话短评。
 
-周一读命令行，周三拆一个终端面板，周五挑桌面软件。每篇从一个具体问题出发，写清装法、用法，以及什么时候省下这次安装。
-
-## 创刊合辑 · 两个文件都叫 daily.sql
-
-接手一个项目，订单和退款目录下各有一份同名 SQL。要找查重逻辑，该先打开哪一个？
-
-![Yazi 在 orders 和 refunds 目录之间切换，右栏预览两份同名 SQL](media/yazi.gif)
-
-| 专场 | 本期文章 | 工具 |
+| 周一 | 周三 | 周五 |
 | --- | --- | --- |
-| 周一 · CLI | [001　为什么少找到一份 SQL？](issues/001.md) | eza、fd、bat、zoxide |
-| 周三 · TUI | [002　不打开编辑器，认出两份 daily.sql](issues/002.md) | Yazi |
-| 周五 · GUI | [003　等任务跑完，菜单栏留哪几个位置？](issues/003.md) | KeepingYouAwake、Stats、Maccy、Itsycal |
+| **[CLI]** 命令行工具，3~4 款 | **[TUI]** 终端面板，只精讲 1 款 | **[GUI]** 桌面软件，3~4 款 |
 
-**复现第一周**　下载仓库后在根目录执行文章中的命令。[三份 SQL](demo/) 只用于演示，无需数据库。前两篇在 Apple Silicon Mac 上运行过，第三篇按官方资料选编。
+[工具总索引](INDEX.md) · [常见问题](FAQ.md) · [提交自荐](https://github.com/woodti/mac-weekly/issues/new/choose) · [RSS](https://github.com/woodti/mac-weekly/releases.atom)
 
-## 一起维护
+## 最新一期
 
-由 [woodti](https://github.com/woodti) 编辑。欢迎带着一个真实问题来[推荐工具](CONTRIBUTING.md)，也欢迎反馈涨价、停更和替代方案。旧文保留当时体验，后续变化记在[工具索引](INDEX.md)。
+**[Issue #003 [GUI] 4 款常驻菜单栏的免费小工具](issues/003.md)**
 
-第三方软件的权限、价格和兼容性可能变化，安装前请核对项目来源和系统提示。订阅链接为 Git 提交 Atom 流，包含勘误和维护更新。
+KeepingYouAwake、Stats、Maccy、Itsycal：防休眠、看负载、找回剪贴板、看月历。
+
+## 往期目录
+
+| 期号 | 专场 | 标题 | 工具 |
+| --- | --- | --- | --- |
+| [#003](issues/003.md) | GUI | 4 款常驻菜单栏的免费小工具 | KeepingYouAwake、Stats、Maccy、Itsycal |
+| [#002](issues/002.md) | TUI | Yazi：不离开终端，边浏览边预览文件 | Yazi |
+| [#001](issues/001.md) | CLI | 4 款替代 ls / find / cat / cd 的现代命令行工具 | fd、eza、bat、zoxide |
+
+## 订阅
+
+- **邮件提醒**：点右上角 Watch → Custom → 勾选 Releases，每发一期 GitHub 会发邮件通知你。只点 Star 收不到更新。
+- **RSS**：`https://github.com/woodti/mac-weekly/releases.atom`，可以放进 Reeder、Folo 等阅读器。
+
+## 投稿与反馈
+
+欢迎独立开发者自荐，也欢迎推荐你挖到的宝藏软件，完全免费。[点这里提交](https://github.com/woodti/mac-weekly/issues/new/choose)，30 秒填完。
+
+推荐过的软件如果停更、闭源或涨价，也欢迎提一条状态反馈，变化会记在[工具总索引](INDEX.md)。
+
+## 说明
+
+- 每期正文是发刊当时的快照，之后的价格和维护状态以[工具总索引](INDEX.md)为准。
+- 第三方软件的权限、价格和兼容性可能变化，安装前请核对来源。仅做工具分享，不保证其长期安全与可用。
+- 文章内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可，转载请署名并注明出处；脚本代码采用 [MIT](LICENSE) 许可。

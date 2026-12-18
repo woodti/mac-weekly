@@ -5,25 +5,42 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '17 2 1 * *'
+    - cron: '17 2 1 * *'   # 每月 1 日北京时间 10:17
 permissions:
   contents: read
 jobs:
-  validate:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: python3 scripts/weekly.py check
-      - name: 检查仓库与官网
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+
+  audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: 巡检工具状态
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/weekly.py audit | tee "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: 有异常时开巡检 Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          python3 scripts/weekly.py audit | tee "$RUNNER_TEMP/audit.md"
-          cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY"
-          if grep -q '^- ' "$RUNNER_TEMP/audit.md"; then
-            echo "::warning::有工具需要人工复核，请查看运行摘要"
-            exit 1
+          grep -q '^- ' "$RUNNER_TEMP/audit.md" || exit 0
+          title="🤖 $(date -u +%Y-%m) 月度工具状态巡检"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/audit.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/audit.md"
           fi

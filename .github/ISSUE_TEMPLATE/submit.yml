@@ -1,0 +1,50 @@
+name: 推荐或自荐软件
+description: 欢迎独立开发者自荐，完全免费。通过筛选后会写进周刊。
+title: "[自荐] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: 30 秒填完。请删去密钥、个人路径和公司信息。
+  - type: input
+    id: link
+    attributes:
+      label: 软件名称和链接
+      description: 官网或 GitHub 地址
+      placeholder: Yazi https://github.com/sxyazi/yazi
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型
+      options:
+        - CLI 命令行
+        - TUI 终端面板
+        - GUI 桌面软件
+    validations:
+      required: true
+  - type: input
+    id: highlight
+    attributes:
+      label: 一句话亮点
+      description: 它解决了什么具体问题
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: 安装方式
+      placeholder: brew install yazi，或下载链接
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: 你和这个软件的关系
+      options:
+        - 我是开发者
+        - 只是用户
+        - 有商业合作或返佣
+    validations:
+      required: true
