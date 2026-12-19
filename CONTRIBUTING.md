@@ -35,7 +35,7 @@
 4. 定稿移到 `issues/`，标题格式固定为 `# Issue #004 [CLI] 标题`。
 5. 把工具追加到 `data/tools.json`，然后更新 README 的“最新一期”和“往期目录”。
 6. 运行 `python3 scripts/weekly.py index` 和 `python3 scripts/weekly.py check`。
-7. 更新网站：在 `site/` 里先运行 `swift scripts/make-og.swift` 生成分享卡片，再运行 `npm run deploy`。网站直接读 `issues/` 和 `data/tools.json`，不用另写内容。
+7. 在 `site/` 里运行 `swift scripts/make-og.swift` 生成这一期的分享卡片，和文章一起提交。推送到 main 后，网站会自动构建并更新，进度在 Actions →「发布网站」里看。
 8. 推送后运行 `python3 scripts/weekly.py release 004`，执行它打印的命令发 Release，Watch 了 Releases 的读者会收到邮件。
 
 ### AI 初稿提示词
