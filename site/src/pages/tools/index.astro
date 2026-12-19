@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadTools, withBase, STATUS_LABEL, SITE_NAME, REPO } from '../../lib/content';
+
+const tools = loadTools();
+const kinds = ['CLI', 'TUI', 'GUI'] as const;
+const cmd = (t: (typeof tools)[number]) => `brew install ${t.type === 'GUI' ? '--cask ' : ''}${t.brew}`;
+---
+<Base title={`工具索引 · ${SITE_NAME}`} description={`周刊推荐过的全部 ${tools.length} 款 Mac 工具，附安装命令、收费方式和维护状态。`} path="tools/" nav="tools">
+  <section class="wrap" style="padding:48px 20px 0;">
+    <h1 style="font-size:2rem;letter-spacing:-0.02em;margin:0 0 10px;">工具索引</h1>
+    <p class="muted" style="font-size:15px;line-height:1.8;max-width:680px;margin:0 0 24px;">
+      推荐过的 {tools.length} 款工具都在这里。文章保留发刊时的体验，之后涨价、停更或闭源，会在这里更新状态。发现变化欢迎<a href={`${REPO}/issues/new/choose`}>告诉我</a>。
+    </p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+      <div class="seg" role="group" aria-label="按专场筛选">
+        <button type="button" data-kind="" aria-pressed="true">全部</button>
+        {kinds.map((k) => <button type="button" data-kind={k} aria-pressed="false">{k}</button>)}
+      </div>
+      <input id="q" type="search" placeholder="搜索工具名" aria-label="搜索工具名" />
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table class="tools">
+        <thead><tr><th>工具</th><th>专场</th><th>安装</th><th>收费</th><th>技术栈</th><th>状态</th></tr></thead>
+        <tbody>
+          {tools.map((t) => (
+            <tr data-kind={t.type} data-name={t.name.toLowerCase()}>
+              <td><a href={t.url} style="font-weight:600;">{t.name}</a></td>
+              <td><a href={withBase(`issues/${t.issue}/`)} style="white-space:nowrap;"><span class={`kind kind-${t.type}`}>{t.type}</span> #{t.issue}</a></td>
+              <td><button type="button" class="cmd mono" data-copy={cmd(t)} title="点击复制">{cmd(t)}</button></td>
+              <td>{t.pricing}</td>
+              <td class="muted">{t.stack} · {t.license}</td>
+              <td><span class={`status status-${t.status}`}>{STATUS_LABEL[t.status] ?? t.status}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p id="empty" class="muted" style="display:none;padding:20px;margin:0;">没有找到。可以<a href={`${REPO}/issues/new/choose`}>推荐它</a>。</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .seg { display: inline-flex; background: var(--bg-subtle); border-radius: 10px; padding: 3px; }
+  .seg button { font: 500 13px -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--fg-muted); padding: 6px 14px; border-radius: 8px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bg-card); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  #q { font: 15px -apple-system, system-ui, sans-serif; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--fg); min-width: 200px; }
+  .tools { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tools th, .tools td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  .tools tr:last-child td { border-bottom: 0; }
+  .tools th { font-size: 12px; font-weight: 600; color: var(--fg-muted); white-space: nowrap; }
+  .cmd { font-size: 12.5px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--fg); padding: 4px 8px; border-radius: 7px; cursor: copy; white-space: nowrap; }
+  .cmd.done { color: var(--gui); }
+  .status { font-size: 13px; white-space: nowrap; }
+  .status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--fg-muted); vertical-align: 1px; }
+  .status-active::before { background: var(--gui); }
+  .status-stale::before { background: #ff9f0a; }
+  .status-archived::before, .status-paid_changed::before, .status-closed_source::before { background: #ff453a; }
+</style>
+<script is:inline>
+  let kind = '';
+  const rows = [...document.querySelectorAll('.tools tbody tr')];
+  const q = document.getElementById('q');
+  const apply = () => {
+    const s = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach((r) => {
+      const show = (!kind || r.dataset.kind === kind) && (!s || r.dataset.name.includes(s));
+      r.style.display = show ? '' : 'none';
+      if (show) n++;
+    });
+    document.getElementById('empty').style.display = n ? 'none' : 'block';
+  };
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  q.addEventListener('input', apply);
+  document.querySelectorAll('.cmd').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = '已复制'; b.classList.add('done'); setTimeout(() => { b.textContent = t; b.classList.remove('done'); }, 1400); } catch {}
+  }));
+</script>

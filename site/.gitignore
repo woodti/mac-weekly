@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+public/media/
+deploy/node_modules/
+.cloudflare/

@@ -1,0 +1,17 @@
+{
+  "name": "mac-weekly-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-media.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && cd deploy && npm install --silent && cf deploy"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^5.18.2",
+    "marked": "^18.4.2"
+  }
+}

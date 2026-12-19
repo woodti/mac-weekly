@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import { ORIGIN, REPO, SITE_NAME, withBase } from '../lib/content';
+
+interface Props { title: string; description: string; path: string; image?: string; nav?: 'home' | 'tools' }
+const { title, description, path, image, nav } = Astro.props;
+const canonical = `${ORIGIN}${withBase(path)}`;
+const og = `${ORIGIN}${withBase(image ?? 'og/default.png')}`;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={withBase('rss.xml')} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href={withBase()}>Mac 软件周刊</a>
+        <nav class="nav">
+          <a href={withBase()} aria-current={nav === 'home' ? 'page' : undefined}>往期</a>
+          <a href={withBase('tools/')} aria-current={nav === 'tools' ? 'page' : undefined}>工具索引</a>
+          <a href={withBase('rss.xml')}>RSS</a>
+          <a class="hide-sm" href={REPO}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div class="wrap">
+        <div>每周一命令行，周三终端面板，周五桌面软件。<a href={`${REPO}/issues/new/choose`}>推荐或自荐软件</a> · <a href={REPO}>GitHub 仓库</a></div>
+        <div>文章采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可。第三方软件的价格和兼容性可能变化，安装前请核对来源。</div>
+      </div>
+    </footer>
+    <div id="lightbox"><img alt="" /></div>
+    <script is:inline>
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const b = document.createElement('button');
+        b.className = 'copy-btn'; b.type = 'button'; b.textContent = '复制';
+        b.onclick = async () => {
+          try { await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText); b.textContent = '已复制'; setTimeout(() => (b.textContent = '复制'), 1500); } catch {}
+        };
+        pre.appendChild(b);
+      });
+      const box = document.getElementById('lightbox');
+      document.addEventListener('click', (e) => {
+        const img = e.target.closest('.prose img');
+        if (img) { box.querySelector('img').src = img.src; box.classList.add('open'); return; }
+        if (e.target.closest('#lightbox')) box.classList.remove('open');
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') box.classList.remove('open'); });
+    </script>
+  </body>
+</html>

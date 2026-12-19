@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | **[CLI]** 命令行工具，3~4 款 | **[TUI]** 终端面板，只精讲 1 款 | **[GUI]** 桌面软件，3~4 款 |
 
-[工具总索引](INDEX.md) · [常见问题](FAQ.md) · [提交自荐](https://github.com/woodti/mac-weekly/issues/new/choose) · [RSS](https://github.com/woodti/mac-weekly/releases.atom)
+**[在网站上阅读](https://woodui.com/weekly/)** · [工具总索引](INDEX.md) · [常见问题](FAQ.md) · [提交自荐](https://github.com/woodti/mac-weekly/issues/new/choose) · [RSS](https://woodui.com/weekly/rss.xml)
 
 ## 最新一期
 
@@ -25,7 +25,7 @@ KeepingYouAwake 只占 13 MB，其实是在替你调用系统自带的 `caffeina
 ## 订阅
 
 - **邮件提醒**：点右上角 Watch → Custom → 勾选 Releases，每发一期 GitHub 会发邮件通知你。只点 Star 收不到更新。
-- **RSS**：`https://github.com/woodti/mac-weekly/releases.atom`，可以放进 Reeder、Folo 等阅读器。
+- **RSS**：`https://woodui.com/weekly/rss.xml`，每期全文，可以放进 Reeder、Folo 等阅读器。
 
 ## 投稿与反馈
 

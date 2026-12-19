@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadIssues, withBase, KIND_LABEL, KIND_DAY, REPO, SITE_NAME, SITE_DESC, type Kind } from '../lib/content';
+
+const issues = loadIssues();
+const [latest, ...rest] = issues;
+const kinds: Kind[] = ['CLI', 'TUI', 'GUI'];
+const kindNote: Record<Kind, string> = {
+  CLI: '每期 3 到 4 款，比快慢、找默认设置里的坑',
+  TUI: '每期只讲 1 款，配真实操作的动图',
+  GUI: '每期 3 到 4 款，量内存、看它要哪些权限',
+};
+---
+<Base title={`${SITE_NAME} · 只推真正值得装的 Mac 工具`} description={SITE_DESC} path="" nav="home">
+  <section class="wrap" style="padding:64px 20px 32px;">
+    <h1 style="font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-0.025em;margin:0 0 14px;">Mac 软件周刊</h1>
+    <p class="muted" style="font-size:18px;line-height:1.7;max-width:640px;margin:0 0 24px;">{SITE_DESC}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href={withBase(`issues/${latest.number}/`)}>读最新一期</a>
+      <a class="btn" href={withBase('rss.xml')}>RSS 订阅</a>
+      <a class="btn" href={REPO}>在 GitHub 上关注</a>
+    </div>
+  </section>
+
+  <section class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+    {kinds.map((k) => (
+      <div class="card" style="padding:16px 18px;">
+        <div style="display:flex;gap:8px;align-items:center;"><span class={`kind kind-${k}`}>{k}</span><strong style="font-size:15px;">{KIND_DAY[k]} · {KIND_LABEL[k]}</strong></div>
+        <div class="muted" style="font-size:14px;margin-top:8px;line-height:1.6;">{kindNote[k]}</div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap" style="margin-top:48px;">
+    <h2 style="font-size:13px;font-weight:600;color:var(--fg-muted);letter-spacing:.04em;margin:0 0 12px;">最新一期</h2>
+    <a class="card latest" href={withBase(`issues/${latest.number}/`)} style="display:grid;gap:0;overflow:hidden;color:var(--fg);">
+      <div style="padding:20px 22px;">
+        <div class="muted" style="display:flex;gap:10px;align-items:center;font-size:13px;"><span class={`kind kind-${latest.kind}`}>{latest.kind}</span>第 {latest.number} 期 · {latest.date}</div>
+        <div style="font-size:1.35rem;font-weight:600;line-height:1.4;margin:10px 0 8px;">{latest.title}</div>
+        <div class="muted" style="font-size:15px;line-height:1.7;">{latest.summary}</div>
+        <div style="font-size:14px;margin-top:12px;">{latest.tools.map((t) => t.name).join(' · ')}</div>
+      </div>
+    </a>
+  </section>
+
+  {rest.length > 0 && (
+    <section class="wrap" style="margin-top:48px;">
+      <h2 style="font-size:13px;font-weight:600;color:var(--fg-muted);letter-spacing:.04em;margin:0 0 4px;">往期</h2>
+      <ul style="list-style:none;padding:0;margin:0;">
+        {rest.map((i) => (
+          <li style="border-bottom:1px solid var(--border);">
+            <a href={withBase(`issues/${i.number}/`)} style="display:flex;gap:14px;align-items:baseline;padding:16px 0;color:var(--fg);">
+              <span class="mono muted" style="font-size:13px;min-width:36px;">#{i.number}</span>
+              <span class={`kind kind-${i.kind}`}>{i.kind}</span>
+              <span style="flex:1;">
+                <span style="font-weight:500;">{i.title}</span>
+                <span class="muted" style="display:block;font-size:13px;margin-top:4px;">{i.tools.map((t) => t.name).join(' · ')}</span>
+              </span>
+              <span class="muted hide-sm" style="font-size:13px;white-space:nowrap;">{i.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="wrap" style="margin-top:56px;">
+    <div class="card" style="padding:22px;">
+      <strong style="font-size:16px;">不错过每一期</strong>
+      <p class="muted" style="font-size:14px;line-height:1.8;margin:8px 0 0;">
+        用 RSS 阅读器订阅 <a href={withBase('rss.xml')} class="mono">woodui.com/weekly/rss.xml</a>，每期全文推送。
+        也可以在 <a href={REPO}>GitHub 仓库</a> 点 Watch → Custom → Releases，每发一期会收到邮件。
+        自己开发了 Mac 工具，或挖到了好用的软件，欢迎<a href={`${REPO}/issues/new/choose`}>推荐给我</a>。
+      </p>
+    </div>
+  </section>
+</Base>
+<style>
+  .latest:hover { text-decoration: none; border-color: var(--fg-muted); }
+  li a:hover { text-decoration: none; }
+  li a:hover span[style*="font-weight:500"] { color: var(--accent); }
+  @media (max-width: 600px) { .hide-sm { display: none; } }
+</style>
