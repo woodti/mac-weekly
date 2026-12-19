@@ -1,0 +1,15 @@
+// GitHub Actions 自动发布用。本机手动发布走 deploy/cloudflare.config.ts，改路由时两边一起改。
+{
+  "name": "mac-weekly-site",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "woodui.com/weekly*", "zone_name": "woodui.com" },
+    { "pattern": "www.woodui.com/weekly*", "zone_name": "woodui.com" }
+  ]
+}
